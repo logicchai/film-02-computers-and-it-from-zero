@@ -1,0 +1,5 @@
+{
+  "name": "Film 2: first steps",
+  "image": "mcr.microsoft.com/devcontainers/python:3.14",
+  "forwardPorts": [8000, 8010]
+}
