@@ -31,6 +31,25 @@ python3 check_work.py                            is everything right?
 ```
 The page `shop/index.html` is written in the film; exercise 1 says what must be in it.
 
+## Lines to copy
+Part 7, Windows, who sits on port 8000 (read the line with LISTENING, its last number is the PID):
+```
+netstat -ano | findstr :8000
+```
+Part 7, `read_orders.py`: a new line at the top, and the line with `open` changed:
+```
+from pathlib import Path
+with open(Path(__file__).parent / "data" / "orders.csv", encoding="utf-8", newline="") as file:
+```
+Part 7, `bill.py`: these lines take the place of the line that begins with `each = split(` (keep the spaces at the beginning):
+```
+                people = int(box["people"][0])
+                if people < 1:
+                    self.answer(400, FORM.format("Please write at least 1 person."))
+                    return
+                each = split(int(box["bill"][0]), people)
+```
+
 ## If something is wrong
 | You see | Look here |
 |---|---|
